@@ -9,11 +9,10 @@ public class InMemoryLibraryItemRepository implements LibraryItemRepository {
     private List<LibraryItem> items = new ArrayList<>();
 
     public void add(LibraryItem item) {
-        // TODO: добавить в список
+        items.add(item);
     }
 
     public List<LibraryItem> findAll() {
-        // TODO: вернуть список
-        return null;
+        return items;
     }
 }

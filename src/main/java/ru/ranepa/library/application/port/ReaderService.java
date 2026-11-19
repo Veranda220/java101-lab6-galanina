@@ -1,6 +1,7 @@
 package ru.ranepa.library.application.port;
 
 import ru.ranepa.library.domain.Reader;
+import java.util.List;
 
 public class ReaderService {
     private ReaderRepository repository;
@@ -10,10 +11,19 @@ public class ReaderService {
     }
 
     public void addReader(String name) {
-        // TODO: добавить читателя
+        Reader reader = new Reader(name);
+        repository.add(reader);
+        System.out.println("Читатель добавлен!");
     }
 
     public void showAll() {
-        // TODO: показать читателей
+        List<Reader> readers = repository.findAll();
+        if (readers.isEmpty()) {
+            System.out.println("Читателей нет.");
+        } else {
+            for (Reader reader : readers) {
+                System.out.println("Читатель: " + reader.getName());
+            }
+        }
     }
 }

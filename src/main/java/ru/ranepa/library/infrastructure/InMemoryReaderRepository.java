@@ -9,11 +9,10 @@ public class InMemoryReaderRepository implements ReaderRepository {
     private List<Reader> readers = new ArrayList<>();
 
     public void add(Reader reader) {
-        // TODO: добавить в список
+        readers.add(reader);
     }
 
     public List<Reader> findAll() {
-        // TODO: вернуть список
-        return null;
+        return readers;
     }
 }
