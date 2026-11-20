@@ -8,10 +8,12 @@ import java.util.List;
 public class InMemoryReaderRepository implements ReaderRepository {
     private List<Reader> readers = new ArrayList<>();
 
+    @Override
     public void add(Reader reader) {
         readers.add(reader);
     }
 
+    @Override
     public List<Reader> findAll() {
         return readers;
     }

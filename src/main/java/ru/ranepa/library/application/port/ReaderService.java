@@ -10,19 +10,19 @@ public class ReaderService {
         this.repository = repository;
     }
 
-    public void addReader(String name) {
-        Reader reader = new Reader(name);
+    public void addReader(String name, int ticketNumber) {
+        Reader reader = new Reader(name, ticketNumber);
         repository.add(reader);
-        System.out.println("Читатель добавлен!");
+        System.out.println("Reader added!");
     }
 
     public void showAll() {
         List<Reader> readers = repository.findAll();
         if (readers.isEmpty()) {
-            System.out.println("Читателей нет.");
+            System.out.println("No readers found.");
         } else {
             for (Reader reader : readers) {
-                System.out.println("Читатель: " + reader.getName());
+                System.out.println("Reader: " + reader.getName());
             }
         }
     }
