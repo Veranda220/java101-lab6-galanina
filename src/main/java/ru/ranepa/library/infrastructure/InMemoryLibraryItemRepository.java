@@ -1,12 +1,12 @@
 package ru.ranepa.library.infrastructure;
 
-import ru.ranepa.library.application.port.LibraryItemRepository;
+import ru.ranepa.library.application.LibraryItemRepository;
 import ru.ranepa.library.domain.LibraryItem;
 import java.util.ArrayList;
 import java.util.List;
 
 public class InMemoryLibraryItemRepository implements LibraryItemRepository {
-    private List<LibraryItem> items = new ArrayList<>();
+    private final List<LibraryItem> items = new ArrayList<>();
 
     @Override
     public void add(LibraryItem item) {
@@ -16,5 +16,15 @@ public class InMemoryLibraryItemRepository implements LibraryItemRepository {
     @Override
     public List<LibraryItem> findAll() {
         return items;
+    }
+
+    @Override
+    public LibraryItem findByTitle(String title) {
+        for (LibraryItem item : items) {
+            if (item.getTitle().equalsIgnoreCase(title)) {
+                return item;
+            }
+        }
+        return null;
     }
 }

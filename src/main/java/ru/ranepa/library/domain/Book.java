@@ -10,12 +10,18 @@ public class Book extends LibraryItem {
         this.year = year;
     }
 
-    public String getAuthor() { return author; }
+    public String getAuthor() {
+        return author;
+    }
+
+    public int getYear() {
+        return year;
+    }
 
     @Override
     public String getInfo() {
-        return "Book: " + getTitle() + ", Author: " + author + ", Year: " + year +
-                (isIssued() ? " (Issued)" : " (Available)");
-
+        String status = isIssued() ? "выдана" : "в наличии";
+        return "Книга: " + getTitle() + ", автор: " + author + ", год: " + year +
+                ", инв. номер: " + getInventoryNumber() + ", статус: " + status;
     }
 }
